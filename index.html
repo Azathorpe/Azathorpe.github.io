@@ -1,1 +1,88 @@
-<h1>Guten Tag!</h1>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azathorpe Pages 测试页</title>
+    <style>
+        body { font-family: system-ui, -apple-system, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #222; }
+        .card { border: 1px solid #ddd; border-radius: 10px; padding: 20px; margin-bottom: 20px; background: #fafafa; }
+        .ok { color: #0a7d32; font-weight: 600; }
+        .warn { color: #b26a00; font-weight: 600; }
+        .err { color: #c62828; font-weight: 600; }
+        code { background: #eee; padding: 2px 6px; border-radius: 4px; font-size: 0.95em; }
+        button { padding: 8px 18px; font-size: 1em; border-radius: 6px; border: 1px solid #bbb; background: #fff; cursor: pointer; }
+        button:hover { background: #f0f0f0; }
+        #result { margin-top: 12px; font-size: 0.95em; }
+    </style>
+</head>
+<body>
+<h1>GitHub Pages 测试页</h1>
+<p>这个页面用于检查你的自定义域名和 HTTPS 状态。</p>
+
+<div class="card">
+    <h2>当前访问信息</h2>
+    <p>协议：<span id="protocol"></span></p>
+    <p>主机名：<span id="host"></span></p>
+    <p>完整地址：<span id="href"></span></p>
+    <p>页面加载时间：<span id="loadTime"></span></p>
+    <p>是否处于安全上下文（HTTPS）：<span id="secure"></span></p>
+</div>
+
+<div class="card">
+    <h2>手动测试</h2>
+    <p>点击按钮会尝试用 <code>fetch</code> 请求当前域名下的一个静态资源，并报告结果。这可以辅助判断 HTTPS 下资源是否能正常加载。</p>
+    <button id="testBtn">运行测试</button>
+    <div id="result"></div>
+</div>
+
+<div class="card">
+    <h2>说明</h2>
+    <ul>
+        <li>如果“协议”显示 <code>https:</code> 且“安全上下文”显示“是”，说明 HTTPS 已生效。</li>
+        <li>如果通过 <code>http://www.azathorpe.site</code> 访问时被自动跳转到 <code>https://</code>，说明“强制 HTTPS”已开启。</li>
+        <li>如果根域名 <code>azathorpe.site</code> 仍然报错，这个页面本身不会受影响，它只反映当前访问入口的状态。</li>
+    </ul>
+</div>
+
+<script>
+    (function () {
+        const protocolEl = document.getElementById('protocol');
+        const hostEl = document.getElementById('host');
+        const hrefEl = document.getElementById('href');
+        const loadTimeEl = document.getElementById('loadTime');
+        const secureEl = document.getElementById('secure');
+        const resultEl = document.getElementById('result');
+
+        protocolEl.textContent = location.protocol;
+        hostEl.textContent = location.hostname;
+        hrefEl.textContent = location.href;
+
+        const isSecure = window.isSecureContext === true;
+        secureEl.textContent = isSecure ? '是' : '否';
+        secureEl.className = isSecure ? 'ok' : 'warn';
+
+        const nav = performance.getEntriesByType('navigation')[0];
+        if (nav) {
+            loadTimeEl.textContent = Math.round(nav.duration) + ' ms';
+        } else {
+            loadTimeEl.textContent = '不可用';
+        }
+
+        document.getElementById('testBtn').addEventListener('click', async function () {
+            resultEl.innerHTML = '测试中…';
+            try {
+                const resp = await fetch(location.href, { method: 'HEAD', cache: 'no-store' });
+                if (resp.ok) {
+                    resultEl.innerHTML = '<span class="ok">成功</span>：HTTP ' + resp.status + '，资源可正常加载。';
+                } else {
+                    resultEl.innerHTML = '<span class="warn">异常</span>：HTTP ' + resp.status + '，请检查服务器配置。';
+                }
+            } catch (e) {
+                resultEl.innerHTML = '<span class="err">失败</span>：' + e.message + '<br>如果是证书问题，浏览器控制台会有更详细的提示。';
+            }
+        });
+    })();
+</script>
+</body>
+</html>
