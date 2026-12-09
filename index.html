@@ -1,88 +1,553 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Azathorpe Pages 测试页</title>
+    <title>Alex Chen · 个人作品集</title>
+    <!-- 字体与图标库 (Font Awesome) 用于简洁图标 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
-        body { font-family: system-ui, -apple-system, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #222; }
-        .card { border: 1px solid #ddd; border-radius: 10px; padding: 20px; margin-bottom: 20px; background: #fafafa; }
-        .ok { color: #0a7d32; font-weight: 600; }
-        .warn { color: #b26a00; font-weight: 600; }
-        .err { color: #c62828; font-weight: 600; }
-        code { background: #eee; padding: 2px 6px; border-radius: 4px; font-size: 0.95em; }
-        button { padding: 8px 18px; font-size: 1em; border-radius: 6px; border: 1px solid #bbb; background: #fff; cursor: pointer; }
-        button:hover { background: #f0f0f0; }
-        #result { margin-top: 12px; font-size: 0.95em; }
+        /* 全局重置与设计变量 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #f9fafc;
+            --surface: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #475569;
+            --accent: #3b82f6;
+            --accent-soft: #e6f0ff;
+            --shadow-sm: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+            --shadow-hover: 0 20px 30px -10px rgba(59, 130, 246, 0.15), 0 8px 15px -8px rgba(0, 0, 0, 0.1);
+            --radius-card: 24px;
+            --radius-tag: 40px;
+            --transition: all 0.25s ease;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* 主容器：宽度限制 + 居中 */
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* 卡片通用样式 */
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            padding: 2rem;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-4px);
+        }
+
+        /* ========== 头部 / 简介区域 ========== */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2.5rem;
+            margin-bottom: 2.5rem;
+            background: var(--surface);
+            border-radius: var(--radius-card);
+            padding: 2.5rem 2.8rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .hero:hover {
+            box-shadow: var(--shadow-hover);
+        }
+
+        .avatar {
+            flex-shrink: 0;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            font-weight: 500;
+            box-shadow: 0 15px 25px -8px rgba(59, 130, 246, 0.4);
+            transition: var(--transition);
+        }
+
+        .avatar i {
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+        }
+
+        .hero:hover .avatar {
+            transform: scale(1.02);
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .hero-content .badge {
+            display: inline-block;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 0.4px;
+            padding: 0.35rem 1rem;
+            border-radius: 30px;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .hero-content h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: 0.6rem;
+            color: var(--text-primary);
+        }
+
+        .hero-content .tagline {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .hero-content .tagline i {
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.2rem;
+        }
+
+        .social-links a {
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        /* ========== 通用区块标题 ========== */
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.8rem;
+            letter-spacing: -0.02em;
+        }
+
+        .section-title i {
+            color: var(--accent);
+            font-size: 2rem;
+            background: var(--accent-soft);
+            padding: 10px;
+            border-radius: 16px;
+        }
+
+        /* ========== 技能标签区域 ========== */
+        .skills-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.9rem;
+        }
+
+        .skill-tag {
+            background: var(--surface);
+            border-radius: var(--radius-tag);
+            padding: 0.7rem 1.5rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+            border: 1px solid #e9eef3;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+        }
+
+        .skill-tag i {
+            color: var(--accent);
+            font-size: 1rem;
+        }
+
+        .skill-tag:hover {
+            background: var(--accent-soft);
+            border-color: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -8px rgba(59, 130, 246, 0.3);
+        }
+
+        /* ========== 项目展示网格 ========== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.8rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .project-card {
+            background: var(--surface);
+            border-radius: calc(var(--radius-card) - 6px);
+            padding: 1.8rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border: 1px solid #f0f4f9;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-6px);
+            border-color: transparent;
+        }
+
+        .project-icon {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 1.2rem;
+        }
+
+        .project-card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+            letter-spacing: -0.01em;
+        }
+
+        .project-card p {
+            color: var(--text-secondary);
+            font-size: 0.98rem;
+            margin-bottom: 1.4rem;
+            flex: 1;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 1.6rem;
+        }
+
+        .project-tags span {
+            background: #f1f5f9;
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.3rem 0.9rem;
+            border-radius: 30px;
+            letter-spacing: 0.2px;
+        }
+
+        .project-link {
+            text-decoration: none;
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+            margin-top: auto;
+        }
+
+        .project-link i {
+            transition: var(--transition);
+        }
+
+        .project-link:hover {
+            gap: 10px;
+            color: #1e4f9e;
+        }
+
+        /* ========== 联系卡片 ========== */
+        .contact-card {
+            background: linear-gradient(145deg, #ffffff, #f8fbff);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            padding: 2rem 2.5rem;
+            border: 1px solid #e0edff;
+        }
+
+        .contact-text h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contact-text p {
+            color: var(--text-secondary);
+        }
+
+        .contact-btn {
+            background: var(--accent);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+            box-shadow: 0 10px 18px -8px rgba(59, 130, 246, 0.5);
+            white-space: nowrap;
+        }
+
+        .contact-btn:hover {
+            background: #2563eb;
+            transform: scale(1.02);
+            box-shadow: 0 18px 25px -10px rgba(59, 130, 246, 0.6);
+        }
+
+        .contact-btn i {
+            font-size: 1rem;
+        }
+
+        /* ========== 页脚 ========== */
+        .footer {
+            margin-top: 3rem;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            padding: 1rem 0;
+            width: 100%;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .footer i {
+            color: #ef4444;
+            margin: 0 4px;
+        }
+
+        .footer a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* ========== 响应式调整 ========== */
+        @media (max-width: 640px) {
+            body {
+                padding: 1.2rem 1rem;
+            }
+
+            .hero {
+                padding: 1.8rem;
+                flex-direction: column;
+                text-align: center;
+                gap: 1.2rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-content .tagline {
+                justify-content: center;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .contact-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 2rem 1.5rem;
+            }
+
+            .contact-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .avatar {
+                width: 120px;
+                height: 120px;
+                font-size: 3.2rem;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .project-card {
+                padding: 1.5rem;
+            }
+
+            .skill-tag {
+                padding: 0.5rem 1.2rem;
+                font-size: 0.9rem;
+            }
+        }
     </style>
 </head>
 <body>
-<h1>GitHub Pages 测试页</h1>
-<p>这个页面用于检查你的自定义域名和 HTTPS 状态。</p>
+<div class="container">
+    <!-- 头部区域：头像 / 名字 / 社交链接 -->
+    <header class="hero">
+        <div class="avatar" aria-label="头像">
+            <i class="fas fa-user-astronaut"></i>
+        </div>
+        <div class="hero-content">
+            <span class="badge"><i class="fas fa-code"></i> 全栈开发者</span>
+            <h1>Alex Chen</h1>
+            <div class="tagline">
+                <i class="fas fa-map-pin"></i> 中国 · 远程
+                <i class="fas fa-circle" style="font-size: 0.4rem; color: #cbd5e1;"></i>
+                <i class="fas fa-briefcase"></i> 开源爱好者
+            </div>
+            <div class="social-links">
+                <a href="#" aria-label="GitHub" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="#" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="Twitter" title="Twitter / X"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="掘金 / 博客" title="博客"><i class="fas fa-pen-fancy"></i></a>
+            </div>
+        </div>
+    </header>
 
-<div class="card">
-    <h2>当前访问信息</h2>
-    <p>协议：<span id="protocol"></span></p>
-    <p>主机名：<span id="host"></span></p>
-    <p>完整地址：<span id="href"></span></p>
-    <p>页面加载时间：<span id="loadTime"></span></p>
-    <p>是否处于安全上下文（HTTPS）：<span id="secure"></span></p>
+    <!-- 技能标签 -->
+    <section class="skills-section">
+        <div class="section-title">
+            <i class="fas fa-cog"></i>
+            <span>技术栈</span>
+        </div>
+        <div class="skill-tags">
+            <div class="skill-tag"><i class="fab fa-js"></i> JavaScript / TS</div>
+            <div class="skill-tag"><i class="fab fa-react"></i> React & Next.js</div>
+            <div class="skill-tag"><i class="fab fa-node-js"></i> Node.js</div>
+            <div class="skill-tag"><i class="fas fa-database"></i> PostgreSQL</div>
+            <div class="skill-tag"><i class="fab fa-python"></i> Python</div>
+            <div class="skill-tag"><i class="fab fa-docker"></i> Docker / K8s</div>
+            <div class="skill-tag"><i class="fas fa-cloud"></i> AWS / 云服务</div>
+            <div class="skill-tag"><i class="fas fa-code-branch"></i> Git & CI</div>
+        </div>
+    </section>
+
+    <!-- 项目展示 -->
+    <section class="projects-section">
+        <div class="section-title">
+            <i class="fas fa-rocket"></i>
+            <span>精选项目</span>
+        </div>
+        <div class="projects-grid">
+            <!-- 项目 1 -->
+            <div class="project-card">
+                <div class="project-icon"><i class="fas fa-store"></i></div>
+                <h3>E‑Shop 电商平台</h3>
+                <p>基于 Next.js + Stripe 的现代电商前端，支持商品管理、购物车和支付流程。</p>
+                <div class="project-tags">
+                    <span>React</span>
+                    <span>Next.js</span>
+                    <span>Tailwind</span>
+                    <span>Stripe</span>
+                </div>
+                <a href="#" class="project-link">查看项目 <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <!-- 项目 2 -->
+            <div class="project-card">
+                <div class="project-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>数据分析仪表板</h3>
+                <p>实时数据可视化面板，集成 WebSocket 和 Chart.js，支持多维度筛选。</p>
+                <div class="project-tags">
+                    <span>TypeScript</span>
+                    <span>React</span>
+                    <span>Chart.js</span>
+                    <span>WebSocket</span>
+                </div>
+                <a href="#" class="project-link">查看项目 <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <!-- 项目 3 -->
+            <div class="project-card">
+                <div class="project-icon"><i class="fas fa-robot"></i></div>
+                <h3>AI 内容生成器</h3>
+                <p>基于 OpenAI 与 Node.js 的智能文案助手，支持多语言和模板定制。</p>
+                <div class="project-tags">
+                    <span>Node.js</span>
+                    <span>Express</span>
+                    <span>OpenAI</span>
+                    <span>MongoDB</span>
+                </div>
+                <a href="#" class="project-link">查看项目 <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系卡片 -->
+    <section class="card contact-card">
+        <div class="contact-text">
+            <h3><i class="fas fa-paper-plane" style="color: var(--accent);"></i> 一起合作？</h3>
+            <p>如果你有有趣的项目或想法，欢迎随时联系我。</p>
+        </div>
+        <a href="mailto:alex.chen@example.com" class="contact-btn">
+            <i class="fas fa-envelope"></i> 发送邮件
+        </a>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <p>© 2025 Alex Chen · 用 <i class="fas fa-heart"></i> 构建 · 托管于 <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a></p>
+    </footer>
 </div>
-
-<div class="card">
-    <h2>手动测试</h2>
-    <p>点击按钮会尝试用 <code>fetch</code> 请求当前域名下的一个静态资源，并报告结果。这可以辅助判断 HTTPS 下资源是否能正常加载。</p>
-    <button id="testBtn">运行测试</button>
-    <div id="result"></div>
-</div>
-
-<div class="card">
-    <h2>说明</h2>
-    <ul>
-        <li>如果“协议”显示 <code>https:</code> 且“安全上下文”显示“是”，说明 HTTPS 已生效。</li>
-        <li>如果通过 <code>http://www.azathorpe.site</code> 访问时被自动跳转到 <code>https://</code>，说明“强制 HTTPS”已开启。</li>
-        <li>如果根域名 <code>azathorpe.site</code> 仍然报错，这个页面本身不会受影响，它只反映当前访问入口的状态。</li>
-    </ul>
-</div>
-
-<script>
-    (function () {
-        const protocolEl = document.getElementById('protocol');
-        const hostEl = document.getElementById('host');
-        const hrefEl = document.getElementById('href');
-        const loadTimeEl = document.getElementById('loadTime');
-        const secureEl = document.getElementById('secure');
-        const resultEl = document.getElementById('result');
-
-        protocolEl.textContent = location.protocol;
-        hostEl.textContent = location.hostname;
-        hrefEl.textContent = location.href;
-
-        const isSecure = window.isSecureContext === true;
-        secureEl.textContent = isSecure ? '是' : '否';
-        secureEl.className = isSecure ? 'ok' : 'warn';
-
-        const nav = performance.getEntriesByType('navigation')[0];
-        if (nav) {
-            loadTimeEl.textContent = Math.round(nav.duration) + ' ms';
-        } else {
-            loadTimeEl.textContent = '不可用';
-        }
-
-        document.getElementById('testBtn').addEventListener('click', async function () {
-            resultEl.innerHTML = '测试中…';
-            try {
-                const resp = await fetch(location.href, { method: 'HEAD', cache: 'no-store' });
-                if (resp.ok) {
-                    resultEl.innerHTML = '<span class="ok">成功</span>：HTTP ' + resp.status + '，资源可正常加载。';
-                } else {
-                    resultEl.innerHTML = '<span class="warn">异常</span>：HTTP ' + resp.status + '，请检查服务器配置。';
-                }
-            } catch (e) {
-                resultEl.innerHTML = '<span class="err">失败</span>：' + e.message + '<br>如果是证书问题，浏览器控制台会有更详细的提示。';
-            }
-        });
-    })();
-</script>
+<!-- 说明：所有图标来自 Font Awesome，链接均为示例占位，可替换为自己的真实项目地址 -->
 </body>
 </html>
