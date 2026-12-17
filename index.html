@@ -3,507 +3,72 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Azathorpe · 个人博客</title>
-    <!-- 使用简洁的现代字体，并适配深色模式 -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background-color: #0a0c10;
-            color: #e6edf3;
-            line-height: 1.6;
-            padding: 2rem 1.5rem;
-            display: flex;
-            justify-content: center;
-        }
-
-        .blog-container {
-            max-width: 900px;
-            width: 100%;
-        }
-
-        /* 头部 / 简介区域 */
-        .profile-header {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 2rem;
-            margin-bottom: 3.5rem;
-            background: #161b22;
-            border-radius: 28px;
-            padding: 2rem 2rem 2rem 2.5rem;
-            border: 1px solid #30363d;
-            box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.6);
-        }
-
-        .avatar-placeholder {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            background: linear-gradient(145deg, #2d3a4b, #1c2532);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3.5rem;
-            font-weight: 600;
-            color: #a5b4cb;
-            border: 2px solid #3d4b5e;
-            box-shadow: 0 8px 16px -4px #00000055;
-            flex-shrink: 0;
-            user-select: none;
-        }
-
-        .profile-info {
-            flex: 1;
-            min-width: 240px;
-        }
-
-        .profile-info h1 {
-            font-size: 2.4rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            color: #f0f6fc;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: baseline;
-            gap: 0.5rem;
-        }
-
-        .profile-info h1 small {
-            font-size: 1rem;
-            font-weight: 400;
-            color: #8b949e;
-            background: #21262d;
-            padding: 0.2rem 0.7rem;
-            border-radius: 40px;
-            border: 1px solid #3d444d;
-        }
-
-        .bio {
-            margin-top: 0.75rem;
-            color: #b1bac4;
-            font-size: 1.05rem;
-        }
-
-        .bio .highlight {
-            color: #58a6ff;
-            font-weight: 500;
-            background: #1f6feb22;
-            padding: 0.1rem 0.4rem;
-            border-radius: 6px;
-        }
-
-        .tagline {
-            margin-top: 1rem;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.6rem;
-        }
-
-        .badge {
-            background: #21262d;
-            border: 1px solid #3d444d;
-            color: #c9d1d9;
-            font-size: 0.85rem;
-            font-weight: 500;
-            padding: 0.35rem 1rem;
-            border-radius: 40px;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-        }
-
-        .badge span {
-            color: #7ee787;
-            font-size: 0.9rem;
-        }
-
-        /* 通用章节样式 */
-        section {
-            margin-bottom: 3rem;
-        }
-
-        .section-title {
-            font-size: 1.6rem;
-            font-weight: 600;
-            letter-spacing: -0.01em;
-            margin-bottom: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            color: #f0f6fc;
-            border-bottom: 1px solid #30363d;
-            padding-bottom: 0.7rem;
-        }
-
-        .section-title .emoji {
-            font-size: 1.8rem;
-        }
-
-        /* 项目卡片网格 */
-        .project-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.2rem;
-        }
-
-        .project-card {
-            background: #161b22;
-            border: 1px solid #30363d;
-            border-radius: 18px;
-            padding: 1.3rem 1.3rem 1.3rem 1.5rem;
-            transition: border-color 0.2s, background 0.2s, transform 0.15s;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 4px 10px -4px #00000033;
-        }
-
-        .project-card:hover {
-            border-color: #58a6ff;
-            background: #1c2129;
-            transform: translateY(-3px);
-        }
-
-        .project-name {
-            font-weight: 600;
-            font-size: 1.25rem;
-            color: #f0f6fc;
-            margin-bottom: 0.3rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .project-name .lang {
-            font-size: 0.7rem;
-            font-weight: 500;
-            background: #1f6feb22;
-            color: #58a6ff;
-            padding: 0.15rem 0.7rem;
-            border-radius: 40px;
-            border: 1px solid #1f6feb44;
-        }
-
-        .project-desc {
-            font-size: 0.95rem;
-            color: #8b949e;
-            margin: 0.5rem 0 1rem 0;
-            flex: 1;
-        }
-
-        .project-meta {
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-            font-size: 0.8rem;
-            color: #7d8590;
-        }
-
-        .project-meta a {
-            color: #58a6ff;
-            text-decoration: none;
-            font-weight: 500;
-            border-bottom: 1px dotted #58a6ff66;
-        }
-
-        .project-meta a:hover {
-            color: #79b8ff;
-            border-bottom-color: #79b8ff;
-        }
-
-        /* 博客文章列表 (示例) */
-        .post-list {
-            display: flex;
-            flex-direction: column;
-            gap: 1.2rem;
-        }
-
-        .post-item {
-            background: #161b22;
-            border: 1px solid #30363d;
-            border-radius: 16px;
-            padding: 1.3rem 1.6rem;
-            transition: background 0.2s, border-color 0.2s;
-        }
-
-        .post-item:hover {
-            border-color: #3d4b5e;
-            background: #1a1f27;
-        }
-
-        .post-title {
-            font-size: 1.25rem;
-            font-weight: 600;
-            margin-bottom: 0.4rem;
-            color: #f0f6fc;
-        }
-
-        .post-meta {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            font-size: 0.85rem;
-            color: #8b949e;
-            margin-bottom: 0.6rem;
-        }
-
-        .post-excerpt {
-            color: #b1bac4;
-            font-size: 0.95rem;
-        }
-
-        .read-more {
-            display: inline-block;
-            margin-top: 0.8rem;
-            font-weight: 500;
-            font-size: 0.9rem;
-            color: #58a6ff;
-            text-decoration: none;
-        }
-
-        .read-more:hover {
-            text-decoration: underline;
-        }
-
-        /* 链接 / 社交媒体区域 */
-        .social-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            margin-top: 0.5rem;
-        }
-
-        .social-link {
-            background: #21262d;
-            border: 1px solid #3d444d;
-            padding: 0.6rem 1.3rem;
-            border-radius: 40px;
-            text-decoration: none;
-            color: #e6edf3;
-            font-weight: 500;
-            font-size: 0.95rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: background 0.2s, border-color 0.2s;
-        }
-
-        .social-link:hover {
-            background: #2d333b;
-            border-color: #58a6ff;
-        }
-
-        /* 页脚 */
-        footer {
-            margin-top: 4rem;
-            padding-top: 2rem;
-            border-top: 1px solid #30363d;
-            color: #8b949e;
-            font-size: 0.9rem;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        footer .note {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        footer a {
-            color: #58a6ff;
-            text-decoration: none;
-        }
-
-        footer a:hover {
-            text-decoration: underline;
-        }
-
-        /* 响应式微调 */
-        @media (max-width: 600px) {
-            body {
-                padding: 1.2rem;
-            }
-            .profile-header {
-                padding: 1.5rem;
-                flex-direction: column;
-                text-align: center;
-            }
-            .profile-info h1 {
-                justify-content: center;
-            }
-            .tagline {
-                justify-content: center;
-            }
-            .avatar-placeholder {
-                width: 100px;
-                height: 100px;
-                font-size: 2.8rem;
-            }
-        }
-    </style>
+    <title>Azathorpe</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <meta name="generator" content="Hexo 8.1.2">
 </head>
 <body>
 <div class="blog-container">
-    <!-- 个人简介 / 头部 -->
+    <nav class="site-nav">
+        <a href="/" class="nav-brand">Azathorpe</a>
+        <div class="nav-links">
+
+            <a href="/">首页</a>
+
+            <a href="/archives/">归档</a>
+
+        </div>
+    </nav>
     <header class="profile-header">
-        <div class="avatar-placeholder" aria-label="头像占位">A</div>
         <div class="profile-info">
-            <h1>
-                Azathorpe
-                <small>他/他</small>
-            </h1>
-            <div class="bio">
-                🥰 正在学 <span class="highlight">English & Deutsch</span> 和 <span class="highlight">Math.Ja</span>，两个都很难😭😭。<br>
-                Umm.... 该说些什么呢？<strong>编程改变世界！！！</strong>
-            </div>
+            <h1>Azathorpe <small>他</small></h1>
+            <div class="bio">🥰 正在学 英语&amp; 德语和 数学</div>
             <div class="tagline">
-                <span class="badge"><span>📍</span> 离你 300 米</span>
-                <span class="badge"><span>⏰</span> 22:13 · 同一时间</span>
-                <span class="badge"><span>🎮</span> Mindustry Mod 教程</span>
+                <span class="badge"><span><a target="_blank" rel="noopener" href="https://github.com/Azathorpe"><img
+                        class="avatar-placeholder" src="https://github.com/Azathorpe.png?size=128"
+                        alt="Azathorpe"></span> Github </span></a>
+                <span class="badge"><span><a target="_blank" rel="noopener" href="https://space.bilibili.com/204828664"><img
+                        class="avatar-placeholder" src="/img/azathorpe.avif"></span> BiliBili </span></a>
             </div>
         </div>
     </header>
 
-    <!-- 项目展示 (基于 pinned repos) -->
     <section>
-        <h2 class="section-title">
-            <span class="emoji">📌</span> 精选项目
-        </h2>
-        <div class="project-grid">
-            <!-- Competitive-Problem-Receiver -->
-            <div class="project-card">
-                <div class="project-name">
-                    Competitive-Problem-Receiver
-                    <span class="lang">Java</span>
-                </div>
-                <div class="project-desc">
-                    IDEA 插件，与 Competitive-Companion 配合使用，助你高效刷算法题。
-                </div>
-                <div class="project-meta">
-                    <span>⭐ 1</span>
-                    <a href="https://github.com/Azathorpe/Competitive-Problem-Receiver" target="_blank">GitHub →</a>
-                </div>
-            </div>
-            <!-- AZOJ -->
-            <div class="project-card">
-                <div class="project-name">
-                    AZOJ
-                    <span class="lang">Java</span>
-                </div>
-                <div class="project-desc">
-                    一个简单的在线评测系统（OJ），基于 SpringBoot 构建。
-                </div>
-                <div class="project-meta">
-                    <span>🌱 个人项目</span>
-                    <a href="https://github.com/Azathorpe/AZOJ" target="_blank">GitHub →</a>
-                </div>
-            </div>
-            <!-- CFootprint -->
-            <div class="project-card">
-                <div class="project-name">
-                    CFootprint
-                    <span class="lang">Java</span>
-                </div>
-                <div class="project-desc">
-                    在任意 JetBrains IDE 中追踪 Codeforces 进度。矩阵视图、状态颜色、筛选与一键导航。
-                </div>
-                <div class="project-meta">
-                    <span>⭐ 1</span>
-                    <a href="https://github.com/Azathorpe/CFootprint" target="_blank">GitHub →</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 博客文章 (示例 / 占位，可以替换成真实文章) -->
-    <section>
-        <h2 class="section-title">
-            <span class="emoji">📝</span> 最近文章
-        </h2>
+        <h2 class="section-title">📝 最近文章</h2>
         <div class="post-list">
+
             <article class="post-item">
-                <div class="post-title">在 IDEA 中集成 Competitive-Companion 的实践</div>
+                <div class="post-title">
+                    <a href="/2026/12/17/Blog-Construct/">Blog Construct</a>
+                </div>
                 <div class="post-meta">
-                    <span>2026-12-16</span>
+                    <span>2026-12-17</span>
                     <span>·</span>
-                    <span>Java / 插件开发</span>
+                    <span>未分类</span>
                 </div>
-                <div class="post-excerpt">
-                    记录了 Competitive-Problem-Receiver 插件的本地化与对拍功能开发过程，以及如何与 Competitive-Companion 协作提升刷题效率。
-                </div>
-                <a href="#" class="read-more">阅读全文 →</a>
+                <div class="post-excerpt"><h1 id="This-is-a-construct-of-blog-with-hexo"><a
+                        href="#This-is-a-construct-of-blog-with-hexo" class="headerlink" title...</div>
+                <a href="/2026/12/17/Blog-Construct/" class="read-more">阅读全文 →</a>
             </article>
+
             <article class="post-item">
-                <div class="post-title">AZOJ：用 SpringBoot 搭建一个简易 OJ</div>
+                <div class="post-title">
+                    <a href="/2026/12/17/hello-world/">Hello World</a>
+                </div>
                 <div class="post-meta">
-                    <span>2026-11-02</span>
+                    <span>2026-12-17</span>
                     <span>·</span>
-                    <span>SpringBoot / 后端</span>
+                    <span>未分类</span>
                 </div>
-                <div class="post-excerpt">
-                    从零开始设计一个在线评测系统，包括题目管理、判题机通信与简单的用户系统。分享一些踩坑经验。
-                </div>
-                <a href="#" class="read-more">阅读全文 →</a>
+                <div class="post-excerpt"><p>Welcome to <a target="_blank" rel="noopener"
+                                                           href="https://hexo.io/">Hexo</a>! This is your very first
+                    post. Check <a target="_blank" rel="noopener" href="https://hexo.io/docs/">d...</div>
+                <a href="/2026/12/17/hello-world/" class="read-more">阅读全文 →</a>
             </article>
-            <article class="post-item">
-                <div class="post-title">Mindustry Java Mod 教程 #01：环境搭建与第一个方块</div>
-                <div class="post-meta">
-                    <span>2026-09-18</span>
-                    <span>·</span>
-                    <span>Mindustry / 游戏模组</span>
-                </div>
-                <div class="post-excerpt">
-                    在 Bilibili 上发布的像素工厂 Java Mod 教程系列，这里整理文字版笔记，方便查阅代码与思路。
-                </div>
-                <a href="#" class="read-more">阅读全文 →</a>
-            </article>
+
         </div>
     </section>
 
-    <!-- 联系 / 社交 -->
-    <section>
-        <h2 class="section-title">
-            <span class="emoji">🔗</span> 找到我
-        </h2>
-        <div class="social-links">
-            <a href="https://github.com/Azathorpe" class="social-link" target="_blank">
-                <span>🐙</span> GitHub
-            </a>
-            <a href="https://space.bilibili.com/204828664" class="social-link" target="_blank">
-                <span>📺</span> Bilibili
-            </a>
-            <a href="#" class="social-link" target="_blank">
-                <span>✉️</span> 邮箱 (示例)
-            </a>
-        </div>
-        <p style="margin-top: 1.2rem; color: #8b949e; font-size: 0.95rem;">
-            “Azathorpe” 结合了 Azazel 与 Thorpe，感谢你来看我的个人简介 ❤️❤️❤️
-        </p>
-    </section>
-
-    <!-- 页脚 -->
-    <footer>
-        <div class="note">
-            <span>©</span> 2026 Azathorpe · 用 ❤️ 和代码构建
-        </div>
-        <div>
-            <a href="https://github.com/Azathorpe" target="_blank">GitHub</a>
-            <span style="margin: 0 0.5rem">·</span>
-            <a href="https://space.bilibili.com/204828664" target="_blank">Bilibili</a>
-        </div>
-    </footer>
 </div>
 </body>
 </html>
