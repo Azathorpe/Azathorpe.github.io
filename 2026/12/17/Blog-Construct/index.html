@@ -5,7 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Blog Construct · Azathorpe</title>
     <link rel="stylesheet" href="/css/style.css">
-<meta name="generator" content="Hexo 8.1.2"></head>
+<!-- hexo injector head_end start -->
+<link rel="stylesheet" href="/css/shiki-code.css">
+<script>
+      document.documentElement.dataset.lightShiki = 'light-shiki';
+      document.documentElement.dataset.darkShiki = 'dark-shiki';
+    </script><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"></head>
 <body>
 <div class="blog-container">
 <nav class="site-nav">
@@ -27,12 +32,162 @@
     <div class="post-meta" style="margin-bottom:1.5rem;">
         <span>2026-12-17</span>
         <span>·</span>
-        <span>未分类</span>
+        <span>hexo, blog</span>
     </div>
     <div class="post-content">
-        <h1 id="This-is-a-construct-of-blog-with-hexo"><a href="#This-is-a-construct-of-blog-with-hexo" class="headerlink" title="This is a construct of blog with hexo"></a>This is a construct of blog with hexo</h1>
+        <h1 id="如何使用Hexo工具搭建博客网站"><a href="#如何使用Hexo工具搭建博客网站" class="headerlink" title="如何使用Hexo工具搭建博客网站?"></a>如何使用Hexo工具搭建博客网站?</h1><h3 id="第一篇博客记录"><a href="#第一篇博客记录" class="headerlink" title="(第一篇博客记录)"></a>(第一篇博客记录)</h3><h2 id="Hexo是什么"><a href="#Hexo是什么" class="headerlink" title="Hexo是什么?"></a>Hexo是什么?</h2><p>‌Hexo 是一个基于 Node.js 的开源静态博客框架‌，用 Markdown 写作，命令生成静态网页，可部署到 GitHub Pages、Netlify、Cloudflare Pages 等平台。</p>
+<p>最关键的就是可以用Markdown写文章, 而不用html一个一个搭</p>
+<h2 id="安装Hexo"><a href="#安装Hexo" class="headerlink" title="安装Hexo"></a>安装Hexo</h2><p>#全局安装</p>
+
+              <figure class="hexo-shiki-code lang line-numbers" >
+                  <figcaption class="title-bar">
+                    <span class="shiki-lang-label">bash </span>
+                    <button class="shiki-copy-button" onclick="copyShikiCode(this)">
+                      <span class="button-text">复制</span>
+                    </button>
+                  </figcaption>
+                  <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> install</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> hexo-cli</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -g</span></span></code></pre>
+              </figure>
+        
+<p>#初始化博客目录(这一步是会创建文件夹的, 所以也许你可以找一个合适的位置)</p>
+
+              <figure class="hexo-shiki-code lang line-numbers" >
+                  <figcaption class="title-bar">
+                    <span class="shiki-lang-label">bash </span>
+                    <button class="shiki-copy-button" onclick="copyShikiCode(this)">
+                      <span class="button-text">复制</span>
+                    </button>
+                  </figcaption>
+                  <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">hexo</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> init</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> blog</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">cd</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> blog</span></span></code></pre>
+              </figure>
+        
+<p>#安装依赖</p>
+
+              <figure class="hexo-shiki-code lang line-numbers" >
+                  <figcaption class="title-bar">
+                    <span class="shiki-lang-label">bash </span>
+                    <button class="shiki-copy-button" onclick="copyShikiCode(this)">
+                      <span class="button-text">复制</span>
+                    </button>
+                  </figcaption>
+                  <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> install</span></span></code></pre>
+              </figure>
+        
+<p>#本地预览</p>
+
+              <figure class="hexo-shiki-code lang line-numbers" >
+                  <figcaption class="title-bar">
+                    <span class="shiki-lang-label">bash </span>
+                    <button class="shiki-copy-button" onclick="copyShikiCode(this)">
+                      <span class="button-text">复制</span>
+                    </button>
+                  </figcaption>
+                  <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">hexo</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> server</span></span></code></pre>
+              </figure>
+        
+
+<p>这时候, 你应该就可以看见初始的界面了, 访问localhost:4000就能看见</p>
+<h3 id="你可能会遇见的问题"><a href="#你可能会遇见的问题" class="headerlink" title="你可能会遇见的问题"></a>你可能会遇见的问题</h3>
+              <figure class="hexo-shiki-code lang line-numbers" >
+                  <figcaption class="title-bar">
+                    <span class="shiki-lang-label">bash </span>
+                    <button class="shiki-copy-button" onclick="copyShikiCode(this)">
+                      <span class="button-text">复制</span>
+                    </button>
+                  </figcaption>
+                  <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">hexo</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> init</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> azathorpe-blog</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">INFO</span><span style="color:#032F62;--shiki-dark:#9ECBFF">  Cloning</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> hexo-starter</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> https://github.com/hexojs/hexo-starter.git</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">INFO</span><span style="color:#032F62;--shiki-dark:#9ECBFF">  Install</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> dependencies</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">Error:</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> ERR_PNPM_IGNORED_BUILDS</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">  ×</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> installing</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> dependencies</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">  ╰─▶</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> Ignored</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> build</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> scripts:</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> hexo-util@3.3.0,</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> hexo-util@4.0.0</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">  help:</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> Run</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> "pnpm approve-builds"</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> to</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> pick</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> which</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> dependencies</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> should</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> be</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> allowed</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> to</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> run</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> scripts.</span></span></code></pre>
+              </figure>
+        
+
+<p>这是因为hexo-util标记为未审查, 所以你需要在!!博客!!目录运行:</p>
+
+              <figure class="hexo-shiki-code lang line-numbers" >
+                  <figcaption class="title-bar">
+                    <span class="shiki-lang-label">bash </span>
+                    <button class="shiki-copy-button" onclick="copyShikiCode(this)">
+                      <span class="button-text">复制</span>
+                    </button>
+                  </figcaption>
+                  <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">pnpm</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> approve-builds</span></span></code></pre>
+              </figure>
+        
+<p>选上hexo-util, 然后</p>
+
+              <figure class="hexo-shiki-code lang line-numbers" >
+                  <figcaption class="title-bar">
+                    <span class="shiki-lang-label">bash </span>
+                    <button class="shiki-copy-button" onclick="copyShikiCode(this)">
+                      <span class="button-text">复制</span>
+                    </button>
+                  </figcaption>
+                  <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">pnpm</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> install</span></span></code></pre>
+              </figure>
+        
+
+<h2 id="创建一个新的文章"><a href="#创建一个新的文章" class="headerlink" title="创建一个新的文章"></a>创建一个新的文章</h2><p>使用:</p>
+
+              <figure class="hexo-shiki-code lang line-numbers" >
+                  <figcaption class="title-bar">
+                    <span class="shiki-lang-label">bash </span>
+                    <button class="shiki-copy-button" onclick="copyShikiCode(this)">
+                      <span class="button-text">复制</span>
+                    </button>
+                  </figcaption>
+                  <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">hexo</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> new</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> "文章标题"</span></span></code></pre>
+              </figure>
+        
+<p>即可创建一个新的文章</p>
+<h2 id="生成网页"><a href="#生成网页" class="headerlink" title="生成网页"></a>生成网页</h2><p>我们可以使用</p>
+
+              <figure class="hexo-shiki-code lang line-numbers" >
+                  <figcaption class="title-bar">
+                    <span class="shiki-lang-label">bash </span>
+                    <button class="shiki-copy-button" onclick="copyShikiCode(this)">
+                      <span class="button-text">复制</span>
+                    </button>
+                  </figcaption>
+                  <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">hexo</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> clean</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> &#x26; &#x26; </span><span style="color:#6F42C1;--shiki-dark:#B392F0">hexo</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> generate</span></span></code></pre>
+              </figure>
+        
+<p>来生成一份静态网页</p>
+<h2 id="config-yml"><a href="#config-yml" class="headerlink" title="_config.yml"></a>_config.yml</h2><p>这个文件描述了这个网站的信息, 比如:<br>“title: Azathorpe”<br>就描述了这个网站的标题</p>
+<p>还有许多配置项在其中</p>
+<h2 id="如何部署到Github-Page-或者其他的网站"><a href="#如何部署到Github-Page-或者其他的网站" class="headerlink" title="如何部署到Github Page? 或者其他的网站"></a>如何部署到Github Page? 或者其他的网站</h2><p>对于Github Page, hexo有自带的推送, 在配置文件中设置好</p>
+
+              <figure class="hexo-shiki-code lang line-numbers" >
+                  <figcaption class="title-bar">
+                    <span class="shiki-lang-label">yml </span>
+                    <button class="shiki-copy-button" onclick="copyShikiCode(this)">
+                      <span class="button-text">复制</span>
+                    </button>
+                  </figcaption>
+                  <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#22863A;--shiki-dark:#85E89D">deploy</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#22863A;--shiki-dark:#85E89D">  type</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">git</span></span>
+<span class="line"><span style="color:#22863A;--shiki-dark:#85E89D">  repo</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">https://github.com/Azathorpe/Azathorpe.github.io.git</span></span>
+<span class="line"><span style="color:#22863A;--shiki-dark:#85E89D">  branch</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">gh-pages</span></span></code></pre>
+              </figure>
+        
+
+<p>其中repo替换成你自己的链接地址</p>
+<p>本质上也是使用的Git的push, 但是hexo在推送的时候, 需要账号密码, 而Github早已不支持直接使用账号和密码推送了</p>
+<p>所以接下来有个邪修:</p>
+<p>我们在前文生成了静态网页, 这个静态网页是放在博客目录的public&#x2F;下的</p>
+<p>所以你只需要把public推送到你的Github Page上, 或者是你自己的服务器上</p>
+<p>最后访问对应的网址, 你就能看到你的博客了 ♥️</p>
+<p>By Azathorpe</p>
+
     </div>
 </article>
 </div>
-</body>
+<!-- hexo injector body_end start -->
+<script src="/js/shiki-code.js"></script>
+<!-- hexo injector body_end end --></body>
 </html>

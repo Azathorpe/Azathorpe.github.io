@@ -4,14 +4,61 @@ padding: 0;
 box-sizing: border-box;
 }
 
+/* ---------- 主题变量：浅色（默认） ---------- */
+:root {
+    --bg: #f3f4f6;
+    --card-bg: #ffffff;
+    --card-hover: #f9fafb;
+    --text: #1f2937;
+    --text-strong: #111827;
+    --text-muted: #6b7280;
+    --text-faint: #9ca3af;
+    --border: #e5e7eb;
+    --border-soft: #f0f0f0;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --accent-border: #bfdbfe;
+    --nav-bg: rgba(255, 255, 255, 0.85);
+    --code-bg: #f3f4f6;
+    --code-text: #d63384;
+    --pre-bg: #f9fafb;
+    --shadow: rgba(0, 0, 0, 0.04);
+    --shadow-accent: rgba(37, 99, 235, 0.06);
+}
+
+/* ---------- 主题变量：深色（跟随系统） ---------- */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #0d1117;
+        --card-bg: #161b22;
+        --card-hover: #1c2129;
+        --text: #c9d1d9;
+        --text-strong: #f0f6fc;
+        --text-muted: #8b949e;
+        --text-faint: #6e7681;
+        --border: #30363d;
+        --border-soft: #21262d;
+        --accent: #58a6ff;
+        --accent-soft: #1f6feb22;
+        --accent-border: #1f6feb44;
+        --nav-bg: rgba(13, 17, 23, 0.85);
+        --code-bg: #21262d;
+        --code-text: #79c0ff;
+        --pre-bg: #161b22;
+        --shadow: rgba(0, 0, 0, 0.4);
+        --shadow-accent: rgba(88, 166, 255, 0.1);
+    }
+}
+
 body {
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: #f3f4f6;
-    color: #1f2937;
+    background-color: var(--bg);
+    color: var(--text);
     line-height: 1.6;
     padding: 0 1.5rem 2rem;
     display: flex;
     justify-content: center;
+    transition: background-color 0.2s, color 0.2s;
 }
 
 .blog-container {
@@ -20,7 +67,7 @@ body {
     padding-top: 1.5rem;
 }
 
-/* ---------- 顶栏（洛谷式固定毛玻璃） ---------- */
+/* ---------- 顶栏 ---------- */
 .site-nav {
     position: sticky;
     top: 0;
@@ -28,9 +75,9 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: rgba(255, 255, 255, 0.85);
+    background: var(--nav-bg);
     backdrop-filter: blur(12px);
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid var(--border);
     padding: 0.7rem 1.25rem;
     margin: 0 -1.5rem 2rem;
 }
@@ -38,7 +85,7 @@ body {
 .nav-brand {
     font-weight: 700;
     font-size: 1.15rem;
-    color: #2563eb;
+    color: var(--accent);
     text-decoration: none;
 }
 
@@ -48,7 +95,7 @@ body {
 }
 
 .nav-links a {
-    color: #4b5563;
+    color: var(--text-muted);
     text-decoration: none;
     font-size: 0.95rem;
     font-weight: 500;
@@ -58,33 +105,33 @@ body {
 }
 
 .nav-links a:hover {
-    color: #2563eb;
-    background: #eff6ff;
+    color: var(--accent);
+    background: var(--accent-soft);
 }
 
-/* ---------- 个人卡片（紧凑横向） ---------- */
+/* ---------- 个人卡片 ---------- */
 .profile-header {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 1.25rem;
     margin-bottom: 2rem;
-    background: #ffffff;
+    background: var(--card-bg);
     border-radius: 12px;
     padding: 1.25rem 1.5rem;
-    border: 1px solid #e5e7eb;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 3px var(--shadow);
 }
 
 .avatar-placeholder {
     width: 64px;
     height: 64px;
     border-radius: 50%;
-    object-fit: cover;      /* 关键：防止拉伸 */
-    border: 2px solid #bfdbfe;
+    object-fit: cover;
+    border: 2px solid var(--accent-border);
     flex-shrink: 0;
     user-select: none;
-    background: #f3f4f6;    /* 图片加载前的占位底色 */
+    background: var(--bg);
 }
 
 .profile-info {
@@ -95,7 +142,7 @@ body {
 .profile-info h1 {
     font-size: 1.5rem;
     font-weight: 700;
-    color: #111827;
+    color: var(--text-strong);
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
@@ -105,23 +152,23 @@ body {
 .profile-info h1 small {
     font-size: 0.8rem;
     font-weight: 500;
-    color: #6b7280;
-    background: #f3f4f6;
+    color: var(--text-muted);
+    background: var(--bg);
     padding: 0.1rem 0.6rem;
     border-radius: 40px;
-    border: 1px solid #e5e7eb;
+    border: 1px solid var(--border);
 }
 
 .bio {
     margin-top: 0.4rem;
-    color: #4b5563;
+    color: var(--text);
     font-size: 0.95rem;
 }
 
 .bio .highlight {
-    color: #2563eb;
+    color: var(--accent);
     font-weight: 500;
-    background: #eff6ff;
+    background: var(--accent-soft);
     padding: 0.05rem 0.35rem;
     border-radius: 4px;
 }
@@ -134,9 +181,9 @@ body {
 }
 
 .badge {
-    background: #f9fafb;
-    border: 1px solid #e5e7eb;
-    color: #4b5563;
+    background: var(--card-hover);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
     font-size: 0.8rem;
     font-weight: 500;
     padding: 0.25rem 0.75rem;
@@ -147,7 +194,7 @@ body {
 }
 
 .badge span {
-    color: #2563eb;
+    color: var(--accent);
     font-size: 0.85rem;
 }
 
@@ -163,23 +210,23 @@ section {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    color: #111827;
+    color: var(--text-strong);
     padding-bottom: 0.5rem;
-    border-bottom: 2px solid #e5e7eb;
+    border-bottom: 2px solid var(--border);
 }
 
 .section-title .emoji {
     font-size: 1.2rem;
 }
 
-/* ---------- 项目列表（行式，洛谷题库感） ---------- */
+/* ---------- 项目列表 ---------- */
 .project-grid {
     display: flex;
     flex-direction: column;
-    border: 1px solid #e5e7eb;
+    border: 1px solid var(--border);
     border-radius: 10px;
     overflow: hidden;
-    background: #ffffff;
+    background: var(--card-bg);
 }
 
 .project-card {
@@ -187,8 +234,8 @@ section {
     align-items: center;
     gap: 1rem;
     padding: 0.85rem 1.1rem;
-    border-bottom: 1px solid #f0f0f0;
-    background: #ffffff;
+    border-bottom: 1px solid var(--border-soft);
+    background: var(--card-bg);
     transition: background 0.15s;
 }
 
@@ -197,13 +244,13 @@ section {
 }
 
 .project-card:hover {
-    background: #f9fafb;
+    background: var(--card-hover);
 }
 
 .project-name {
     font-weight: 600;
     font-size: 1rem;
-    color: #111827;
+    color: var(--text-strong);
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -214,16 +261,16 @@ section {
 .project-name .lang {
     font-size: 0.65rem;
     font-weight: 600;
-    background: #eff6ff;
-    color: #2563eb;
+    background: var(--accent-soft);
+    color: var(--accent);
     padding: 0.1rem 0.55rem;
     border-radius: 4px;
-    border: 1px solid #bfdbfe;
+    border: 1px solid var(--accent-border);
 }
 
 .project-desc {
     font-size: 0.88rem;
-    color: #6b7280;
+    color: var(--text-muted);
     flex: 1;
     margin: 0;
 }
@@ -233,12 +280,12 @@ section {
     align-items: center;
     gap: 0.7rem;
     font-size: 0.8rem;
-    color: #9ca3af;
+    color: var(--text-faint);
     flex-shrink: 0;
 }
 
 .project-meta a {
-    color: #2563eb;
+    color: var(--accent);
     text-decoration: none;
     font-weight: 500;
 }
@@ -247,7 +294,7 @@ section {
     text-decoration: underline;
 }
 
-/* ---------- 文章列表（紧凑行式） ---------- */
+/* ---------- 文章列表 ---------- */
 .post-list {
     display: flex;
     flex-direction: column;
@@ -255,23 +302,23 @@ section {
 }
 
 .post-item {
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
     border-radius: 10px;
     padding: 1rem 1.25rem;
     transition: border-color 0.15s, box-shadow 0.15s;
 }
 
 .post-item:hover {
-    border-color: #bfdbfe;
-    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.06);
+    border-color: var(--accent-border);
+    box-shadow: 0 2px 8px var(--shadow-accent);
 }
 
 .post-title {
     font-size: 1.05rem;
     font-weight: 600;
     margin-bottom: 0.3rem;
-    color: #111827;
+    color: var(--text-strong);
 }
 
 .post-meta {
@@ -279,12 +326,12 @@ section {
     flex-wrap: wrap;
     gap: 0.8rem;
     font-size: 0.8rem;
-    color: #9ca3af;
+    color: var(--text-faint);
     margin-bottom: 0.45rem;
 }
 
 .post-excerpt {
-    color: #6b7280;
+    color: var(--text-muted);
     font-size: 0.9rem;
 }
 
@@ -293,7 +340,7 @@ section {
     margin-top: 0.6rem;
     font-weight: 500;
     font-size: 0.88rem;
-    color: #2563eb;
+    color: var(--accent);
     text-decoration: none;
 }
 
@@ -310,12 +357,12 @@ section {
 }
 
 .social-link {
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
     padding: 0.5rem 1.1rem;
     border-radius: 8px;
     text-decoration: none;
-    color: #374151;
+    color: var(--text);
     font-weight: 500;
     font-size: 0.9rem;
     display: inline-flex;
@@ -325,17 +372,17 @@ section {
 }
 
 .social-link:hover {
-    background: #eff6ff;
-    border-color: #bfdbfe;
-    color: #2563eb;
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--accent);
 }
 
 /* ---------- 页脚 ---------- */
 footer {
     margin-top: 3rem;
     padding-top: 1.25rem;
-    border-top: 1px solid #e5e7eb;
-    color: #9ca3af;
+    border-top: 1px solid var(--border);
+    color: var(--text-faint);
     font-size: 0.85rem;
     display: flex;
     flex-wrap: wrap;
@@ -345,7 +392,7 @@ footer {
 }
 
 footer a {
-    color: #2563eb;
+    color: var(--accent);
     text-decoration: none;
 }
 
@@ -355,23 +402,23 @@ footer a:hover {
 
 /* ---------- 文章正文 ---------- */
 .post-content {
-    color: #374151;
+    color: var(--text);
     font-size: 1rem;
     line-height: 1.8;
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
     border-radius: 10px;
     padding: 1.5rem 1.75rem;
 }
 
 .post-content h2 {
-    color: #111827;
+    color: var(--text-strong);
     margin: 1.6rem 0 0.7rem;
     font-size: 1.3rem;
 }
 
 .post-content h3 {
-    color: #1f2937;
+    color: var(--text);
     margin: 1.3rem 0 0.5rem;
     font-size: 1.1rem;
 }
@@ -381,16 +428,16 @@ footer a:hover {
 }
 
 .post-content code {
-    background: #f3f4f6;
-    color: #d63384;
+    background: var(--code-bg);
+    color: var(--code-text);
     padding: 0.1rem 0.35rem;
     border-radius: 4px;
     font-size: 0.88em;
 }
 
 .post-content pre {
-    background: #f9fafb;
-    border: 1px solid #e5e7eb;
+    background: var(--pre-bg);
+    border: 1px solid var(--border);
     border-radius: 8px;
     padding: 0.9rem;
     overflow-x: auto;
@@ -400,11 +447,11 @@ footer a:hover {
 .post-content pre code {
     background: none;
     padding: 0;
-    color: #1f2937;
+    color: var(--text-strong);
 }
 
 .post-content a {
-    color: #2563eb;
+    color: var(--accent);
 }
 
 .post-content img {
@@ -440,5 +487,14 @@ footer a:hover {
         width: 52px;
         height: 52px;
         font-size: 1.5rem;
+    }
+}
+
+/* ---------- Shiki 双主题：跟随系统 ---------- */
+@media (prefers-color-scheme: dark) {
+    .shiki,
+    .shiki span {
+        color: var(--shiki-dark) !important;
+        background-color: var(--shiki-dark-bg) !important;
     }
 }
