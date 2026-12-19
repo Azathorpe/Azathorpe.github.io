@@ -498,3 +498,20 @@ footer a:hover {
         background-color: var(--shiki-dark-bg) !important;
     }
 }
+
+.profile-info h1 small {
+    position: relative;
+    color: transparent;              /* 默认文字透明 */
+    background: #111827;             /* 黑块 */
+    border-radius: 40px;
+    padding: 0.1rem 0.6rem;
+    border: 1px solid #111827;
+    cursor: default;
+    transition: color 0.2s, background 0.2s, border-color 0.2s;
+}
+
+.profile-info h1 small:hover {
+    color: var(--text-muted);        /* hover 时文字显现 */
+    background: var(--bg);           /* 黑块消失，换成普通底色 */
+    border-color: var(--border);
+}

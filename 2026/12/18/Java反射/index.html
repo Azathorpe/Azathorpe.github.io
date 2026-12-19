@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java反射+泛型 · Azathorpe</title>
+    <link rel="stylesheet" href="/css/style.css">
+<!-- hexo injector head_end start -->
+<link rel="stylesheet" href="/css/shiki-code.css">
+<script>
+      document.documentElement.dataset.lightShiki = 'light-shiki';
+      document.documentElement.dataset.darkShiki = 'dark-shiki';
+    </script><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"></head>
+<body>
+<div class="blog-container">
+<nav class="site-nav">
+  <a href="/" class="nav-brand">Azathorpe</a>
+  <div class="nav-links">
+    
+      <a href="/">首页</a>
+    
+      <a href="/archives/">归档</a>
+    
+  </div>
+</nav>
+    <header style="margin-bottom:2rem;">
+    <a href="/" style="color:#58a6ff; text-decoration:none;">← 返回首页</a>
+</header>
+
+<article>
+    <h1 style="font-size:2rem; color:#f0f6fc; margin-bottom:0.5rem;">Java反射+泛型</h1>
+    <div class="post-meta" style="margin-bottom:1.5rem;">
+        <span>2026-12-18</span>
+        <span>·</span>
+        <span>Java</span>
+    </div>
+    <div class="post-content">
+        <h1 id="前情提要"><a href="#前情提要" class="headerlink" title="前情提要"></a>前情提要</h1><p>下周实训周, 我们学校依旧老一套JSP</p>
+<p>但是你知道吧… JSP确实不好写, 我就不说HttpServlet了, 一个类只能用一个地址映射, 如果你接触过Spring的话, 那么一定不会喜欢这种设计的</p>
+<p>暂时先不吐槽前端部分了, 对于数据库的访问, 我就想着, 能不能仿造Spring中的JpaRepository的功能仿造一下,<br>让我只写一套Repository就可以快速操作所有的实体</p>
+<h1 id="提前准备"><a href="#提前准备" class="headerlink" title="提前准备"></a>提前准备</h1><p>首先对于我们使用的数据库驱动是JDBC, 所以有一套独特的交互方式</p>
+<p>大概流程就是:</p>
+<ul>
+<li>建立连接</li>
+<li>创建Statement</li>
+<li>执行查询</li>
+</ul>
+<p>所以最基础的三个执行方法:</p>
+<h3 id="建立连接"><a href="#建立连接" class="headerlink" title="建立连接:"></a>建立连接:</h3>
+              <figure class="hexo-shiki-code lang line-numbers" >
+                  <figcaption class="title-bar">
+                    <span class="shiki-lang-label">java </span>
+                    <button class="shiki-copy-button" onclick="copyShikiCode(this)">
+                      <span class="button-text">复制</span>
+                    </button>
+                  </figcaption>
+                  <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">public</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> Connection </span><span style="color:#6F42C1;--shiki-dark:#B392F0">createConnection</span><span style="color:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    try</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">        Class.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">forName</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(props.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">getProperty</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"driver"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">));</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    } </span><span style="color:#D73A49;--shiki-dark:#F97583">catch</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (ClassNotFoundException </span><span style="color:#E36209;--shiki-dark:#FFAB70">e</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">        throw</span><span style="color:#D73A49;--shiki-dark:#F97583"> new</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> RuntimeException</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(e </span><span style="color:#D73A49;--shiki-dark:#F97583">+</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> props.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">getProperty</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"driver"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">+</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> " not found"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    Connection conn </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="color:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    try</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">        conn </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> DriverManager.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">getConnection</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(props.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">getProperty</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"url"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">), props.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">getProperty</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"username"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">), props.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">getProperty</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"password"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">));</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    } </span><span style="color:#D73A49;--shiki-dark:#F97583">catch</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (SQLException </span><span style="color:#E36209;--shiki-dark:#FFAB70">e</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">        throw</span><span style="color:#D73A49;--shiki-dark:#F97583"> new</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> RuntimeException</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(e);</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    return</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> conn;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+              </figure>
+        
+
+<h3 id="执行查询"><a href="#执行查询" class="headerlink" title="执行查询:"></a>执行查询:</h3>
+              <figure class="hexo-shiki-code lang line-numbers" >
+                  <figcaption class="title-bar">
+                    <span class="shiki-lang-label">java </span>
+                    <button class="shiki-copy-button" onclick="copyShikiCode(this)">
+                      <span class="button-text">复制</span>
+                    </button>
+                  </figcaption>
+                  <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">public</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> ResultSet </span><span style="color:#6F42C1;--shiki-dark:#B392F0">executeQuery</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(String sql, Object... parma) throws SQLException {</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    Connection conn </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> createConnection</span><span style="color:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    PreparedStatement ps </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> conn.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">prepareStatement</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(sql);</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    for</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="color:#D73A49;--shiki-dark:#F97583">int</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> i </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 0</span><span style="color:#24292E;--shiki-dark:#E1E4E8">; i </span><span style="color:#D73A49;--shiki-dark:#F97583">&#x3C;</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> parma.length; i</span><span style="color:#D73A49;--shiki-dark:#F97583">++</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">        ps.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">setObject</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(i </span><span style="color:#D73A49;--shiki-dark:#F97583">+</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, parma[i]);</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    ResultSet rs </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> ps.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">executeQuery</span><span style="color:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    ps.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">close</span><span style="color:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    conn.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">close</span><span style="color:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    return</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> rs;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+              </figure>
+        
+
+<h3 id="执行更新"><a href="#执行更新" class="headerlink" title="执行更新:"></a>执行更新:</h3>
+              <figure class="hexo-shiki-code lang line-numbers" >
+                  <figcaption class="title-bar">
+                    <span class="shiki-lang-label">java </span>
+                    <button class="shiki-copy-button" onclick="copyShikiCode(this)">
+                      <span class="button-text">复制</span>
+                    </button>
+                  </figcaption>
+                  <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">public</span><span style="color:#D73A49;--shiki-dark:#F97583"> int</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> executeUpdate</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(String sql, Object... parma) throws SQLException {</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    Connection conn </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> createConnection</span><span style="color:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    PreparedStatement ps </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> conn.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">prepareStatement</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(sql);</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    for</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="color:#D73A49;--shiki-dark:#F97583">int</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> i </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 0</span><span style="color:#24292E;--shiki-dark:#E1E4E8">; i </span><span style="color:#D73A49;--shiki-dark:#F97583">&#x3C;</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> parma.length; i</span><span style="color:#D73A49;--shiki-dark:#F97583">++</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">        ps.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">setObject</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(i </span><span style="color:#D73A49;--shiki-dark:#F97583">+</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, parma[i]);</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    int</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> id </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> ps.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">executeUpdate</span><span style="color:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    ps.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">close</span><span style="color:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    conn.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">close</span><span style="color:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    return</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> id;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+              </figure>
+        
+
+<p>于是现在我们可以执行SQL语句, 并且和底层打交道了</p>
+<p>而我们的Repository肯定是需要泛型的, 因为我们不希望对于每一个实体都写一个Repository</p>
+<p>所以我们的class是Repository&lt;T, E&gt;, 其中T是实体, E是主键的包装类型</p>
+<p>我们可以思考一下, 我们在查询的时候, 我们需要什么?</p>
+<p>表名和字段名对吧, 并且不同的实体有不同的表名和字段名</p>
+<h1 id="反射的引入"><a href="#反射的引入" class="headerlink" title="反射的引入"></a>反射的引入</h1><p>所以我们需要用到反射来获取表名和字段名</p>
+<p>反射的最佳实践往往都是注解, 所以我们创建三个注解</p>
+<ul>
+<li>Id</li>
+<li>Column</li>
+<li>Entity</li>
+</ul>
+<p>这下我们就能在运行时获取他的注解, 然后找到注解中的名字, 最后在查询时使用</p>
+<h1 id="泛型带给我们的”麻烦”"><a href="#泛型带给我们的”麻烦”" class="headerlink" title="泛型带给我们的”麻烦”"></a>泛型带给我们的”麻烦”</h1><p>我们都知道Java中的泛型是类型擦除</p>
+<p>也就是在编译时, JVM会把所有泛型符号替换成他的上界, 没有上界的话默认Object(毕竟是所有Class的父)</p>
+<p>比如:</p>
+
+              <figure class="hexo-shiki-code lang line-numbers" >
+                  <figcaption class="title-bar">
+                    <span class="shiki-lang-label">java </span>
+                    <button class="shiki-copy-button" onclick="copyShikiCode(this)">
+                      <span class="button-text">复制</span>
+                    </button>
+                  </figcaption>
+                  <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">public</span><span style="color:#D73A49;--shiki-dark:#F97583"> class</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Box</span><span style="color:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="color:#D73A49;--shiki-dark:#F97583">T</span><span style="color:#24292E;--shiki-dark:#E1E4E8">> {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    private</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> T value;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    public</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> T </span><span style="color:#6F42C1;--shiki-dark:#B392F0">get</span><span style="color:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">        return</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> value;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+              </figure>
+        
+
+<p>在类型擦除之后就会变成:</p>
+
+              <figure class="hexo-shiki-code lang line-numbers" >
+                  <figcaption class="title-bar">
+                    <span class="shiki-lang-label">java </span>
+                    <button class="shiki-copy-button" onclick="copyShikiCode(this)">
+                      <span class="button-text">复制</span>
+                    </button>
+                  </figcaption>
+                  <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">public</span><span style="color:#D73A49;--shiki-dark:#F97583"> class</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Box</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    private</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> Object value;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    public</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> Object </span><span style="color:#6F42C1;--shiki-dark:#B392F0">get</span><span style="color:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">        return</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> value;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+              </figure>
+        
+
+<p>泛型符就不见了, 那么在我们的Repository中, T我们是不知道是啥的</p>
+<p>我们不能直接调用T.getClass.getDeclaredFields()去获取他的字段Feild, 方法Method同理</p>
+<p>那么如何解决这个问题呢?</p>
+<h1 id="Class绕过擦除"><a href="#Class绕过擦除" class="headerlink" title="Class绕过擦除"></a>Class<T>绕过擦除</h1><p>我们可以在Repository中添加一个变量Class&lt;T&gt; entityClass;</p>
+<p>并且为final, 也就是强制传入类型</p>
+<p>于是我们在需要使用到获取字段的地方, 我们就可以使用entityClass.getDeclaredFields()去找到所有的字段了</p>
+<p>比如下面的查找:</p>
+
+              <figure class="hexo-shiki-code lang line-numbers" >
+                  <figcaption class="title-bar">
+                    <span class="shiki-lang-label">java </span>
+                    <button class="shiki-copy-button" onclick="copyShikiCode(this)">
+                      <span class="button-text">复制</span>
+                    </button>
+                  </figcaption>
+                  <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">public</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> Optional</span><span style="color:#D73A49;--shiki-dark:#F97583">&#x3C;</span><span style="color:#24292E;--shiki-dark:#E1E4E8">T</span><span style="color:#D73A49;--shiki-dark:#F97583">></span><span style="color:#6F42C1;--shiki-dark:#B392F0"> findById</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(E id) {</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    Field idType </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> getId</span><span style="color:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    try</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (ResultSet resultSet </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> executeQuery</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span></span>
+<span class="line"><span style="color:#032F62;--shiki-dark:#9ECBFF">            "SELECT * FROM "</span><span style="color:#D73A49;--shiki-dark:#F97583"> +</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> getSchemaName</span><span style="color:#24292E;--shiki-dark:#E1E4E8">() </span><span style="color:#D73A49;--shiki-dark:#F97583">+</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> " WHERE "</span><span style="color:#D73A49;--shiki-dark:#F97583"> +</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> idType.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">getName</span><span style="color:#24292E;--shiki-dark:#E1E4E8">() </span><span style="color:#D73A49;--shiki-dark:#F97583">+</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> " = ?"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, id</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    )) {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">        return</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> Optional.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">ofNullable</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#6F42C1;--shiki-dark:#B392F0">instance</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(resultSet));</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    } </span><span style="color:#D73A49;--shiki-dark:#F97583">catch</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (Exception </span><span style="color:#E36209;--shiki-dark:#FFAB70">e</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">        throw</span><span style="color:#D73A49;--shiki-dark:#F97583"> new</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> RuntimeException</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(e);</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+              </figure>
+        
+
+<p>于是我们就初步实现了JpaRepository的功能</p>
+<p>比如我们要写User的Repository</p>
+<p>就这样:</p>
+
+              <figure class="hexo-shiki-code lang line-numbers" >
+                  <figcaption class="title-bar">
+                    <span class="shiki-lang-label">java </span>
+                    <button class="shiki-copy-button" onclick="copyShikiCode(this)">
+                      <span class="button-text">复制</span>
+                    </button>
+                  </figcaption>
+                  <pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">public</span><span style="color:#D73A49;--shiki-dark:#F97583"> class</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> UserRepository</span><span style="color:#D73A49;--shiki-dark:#F97583"> extends</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Repository</span><span style="color:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="color:#D73A49;--shiki-dark:#F97583">User</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#D73A49;--shiki-dark:#F97583">Integer</span><span style="color:#24292E;--shiki-dark:#E1E4E8">>{</span></span>
+<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">    // 其他方法</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+              </figure>
+        
+
+<p>当然, 肯定和真正的有区别, 不过有了这个工具, 我们就能更方便的做我的实训作业了</p>
+<p>好哦 (🎉撒花🎉)</p>
+<p>By Azathorpe ♥️</p>
+
+    </div>
+</article>
+</div>
+<script defer src="https://events.vercount.one/js"></script>
+<!-- hexo injector body_end start -->
+<script src="/js/shiki-code.js"></script>
+<!-- hexo injector body_end end --></body>
+</html>
